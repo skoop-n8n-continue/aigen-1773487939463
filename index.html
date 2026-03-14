@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Mall Wayfinding Kiosk</title>
+    <link rel="stylesheet" href="styles.css?v=x1y2z3">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <h1>Mall Directory</h1>
+                <p>Select a destination to find your way</p>
+            </header>
+            <div class="directory-list" id="directoryList">
+                <!-- Directory items will be injected here -->
+            </div>
+            <footer class="sidebar-footer">
+                <div class="legend-item">
+                    <span class="dot you-are-here"></span>
+                    <span>You Are Here</span>
+                </div>
+            </footer>
+        </aside>
+
+        <main class="map-container">
+            <svg id="mallMap" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+                <!-- Background/Floor -->
+                <rect width="800" height="600" fill="#f8f9fa" />
+
+                <!-- Corridor -->
+                <path d="M 50 250 L 750 250" stroke="#ddd" stroke-width="40" stroke-linecap="round" fill="none" />
+
+                <!-- Stores -->
+                <!-- Top Row -->
+                <g class="store" id="store-1" data-name="Food Court">
+                    <rect x="50" y="100" width="100" height="100" />
+                    <text x="100" y="155" text-anchor="middle">Food Court</text>
+                </g>
+                <g class="store" id="store-2" data-name="Electronics">
+                    <rect x="180" y="100" width="100" height="100" />
+                    <text x="230" y="155" text-anchor="middle">Electronics</text>
+                </g>
+                <g class="store" id="store-3" data-name="Fashion Hub">
+                    <rect x="310" y="100" width="100" height="100" />
+                    <text x="360" y="155" text-anchor="middle">Fashion Hub</text>
+                </g>
+                <g class="store" id="store-5" data-name="Book Store">
+                    <rect x="440" y="100" width="100" height="100" />
+                    <text x="490" y="155" text-anchor="middle">Book Store</text>
+                </g>
+                <g class="store" id="store-6" data-name="Sports Gear">
+                    <rect x="570" y="100" width="100" height="100" />
+                    <text x="620" y="155" text-anchor="middle">Sports Gear</text>
+                </g>
+
+                <!-- Bottom Row -->
+                <g class="store" id="store-8" data-name="Home Decor">
+                    <rect x="50" y="300" width="100" height="100" />
+                    <text x="100" y="355" text-anchor="middle">Home Decor</text>
+                </g>
+                <g class="store you-are-here-store" id="store-4" data-name="Department Store">
+                    <rect x="180" y="300" width="100" height="100" />
+                    <text x="230" y="355" text-anchor="middle">Dept. Store</text>
+                    <circle cx="230" cy="350" r="8" class="location-marker" />
+                </g>
+                <g class="store" id="store-9" data-name="Beauty Salon">
+                    <rect x="310" y="300" width="100" height="100" />
+                    <text x="360" y="355" text-anchor="middle">Beauty Salon</text>
+                </g>
+                <g class="store" id="store-7" data-name="Cinema">
+                    <rect x="440" y="300" width="100" height="100" />
+                    <text x="490" y="355" text-anchor="middle">Cinema</text>
+                </g>
+                <g class="store" id="store-10" data-name="Toy World">
+                    <rect x="570" y="300" width="100" height="100" />
+                    <text x="620" y="355" text-anchor="middle">Toy World</text>
+                </g>
+
+                <!-- Wayfinding Path -->
+                <path id="guidePath" d="" stroke="#00b7af" stroke-width="8" stroke-dasharray="15,10" fill="none" stroke-linecap="round" />
+            </svg>
+
+            <div id="pathInstructions" class="path-info">
+                Select a store to see the path
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js?v=x1y2z3"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+:root {
+    --primary-teal: #00b7af;
+    --dark-navy: #10181f;
+    --light-bg: #f8f9fa;
+    --sidebar-width: 350px;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--dark-navy);
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--dark-navy);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+.sidebar-header {
+    padding: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h1 {
+    font-size: 1.8rem;
+    color: var(--primary-teal);
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-header p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.directory-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+}
+
+.directory-item {
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+}
+
+.directory-item:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(5px);
+}
+
+.directory-item.active {
+    background: rgba(0, 183, 175, 0.15);
+    border-color: var(--primary-teal);
+}
+
+.directory-item .store-id {
+    width: 30px;
+    height: 30px;
+    background: var(--primary-teal);
+    color: var(--dark-navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 1rem;
+    font-size: 0.8rem;
+}
+
+.sidebar-footer {
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.2);
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.dot.you-are-here {
+    background-color: #ff4757;
+    box-shadow: 0 0 10px #ff4757;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Map Styling */
+.map-container {
+    flex: 1;
+    background-color: var(--light-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+}
+
+#mallMap {
+    width: 100%;
+    height: 100%;
+    max-width: 1200px;
+    max-height: 800px;
+}
+
+.store {
+    cursor: pointer;
+    pointer-events: all;
+}
+
+.store rect {
+    fill: #ffffff;
+    stroke: #ddd;
+    stroke-width: 2;
+    transition: all var(--transition-speed);
+}
+
+.store text {
+    fill: #666;
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.store:hover rect {
+    fill: #f0f0f0;
+    stroke: var(--primary-teal);
+}
+
+.store.target rect {
+    fill: rgba(0, 183, 175, 0.1);
+    stroke: var(--primary-teal);
+    stroke-width: 3;
+}
+
+.store.you-are-here-store rect {
+    stroke: #ff4757;
+    stroke-width: 3;
+}
+
+.location-marker {
+    fill: #ff4757;
+}
+
+#guidePath {
+    stroke-dashoffset: 1000;
+    animation: draw 2s linear infinite;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.path-info {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    color: var(--dark-navy);
+    font-weight: bold;
+    border: 2px solid var(--primary-teal);
+    z-index: 5;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    opacity: 0;
+}
+
+.path-info.visible {
+    opacity: 1;
+}
+
+/* Scrollbar for Sidebar */
+.directory-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.directory-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.directory-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 3px;
+}
